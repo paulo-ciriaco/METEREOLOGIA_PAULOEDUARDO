@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Paleta Dark Mode Profissional */
+    --bg-body: #0f172a;        /* Azul quase preto */
+    --bg-container: #1e293b;   /* Azul acinzentado escuro (Slate 800) */
+    --bg-card: #334155;        /* Slate 700 para destaque interno */
+    --accent-blue: #3b82f6;    /* Azul vibrante para botões e foco */
+    --text-primary: #f8fafc;   /* Branco gelo */
+    --text-secondary: #94a3b8; /* Cinza azulado para legendas */
+    --border-color: #334155;
+    --success-green: #4ade80;
+}
+
+* {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+}
+
+#container {
+    background-color: var(--bg-container);
+    width: 100%;
+    max-width: 420px;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Área de Busca */
+#search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: rgba(15, 23, 42, 0.5); /* Fundo sutilmente mais escuro */
+    border: 2px solid var(--border-color);
+    border-radius: 16px;
+    padding: 10px 16px;
+    transition: all 0.3s ease;
+}
+
+#search:focus-within {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+#search input {
+    border: none;
+    background-color: transparent;
+    font-size: 16px;
+    width: 100%;
+    color: var(--text-primary);
+    outline: none;
+}
+
+#search input::placeholder {
+    color: var(--text-secondary);
+}
+
+#search button {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 20px;
+    transition: color 0.2s;
+}
+
+#search button:hover {
+    color: var(--text-primary);
+}
+
+/* Painel de Clima */
+#weather {
+    display: none;
+    margin-top: 28px;
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#weather.show {
+    display: block;
+}
+
+#weather #title {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+/* Card Principal de Temperatura */
+#temp {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--bg-card);
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#temp_img {
+    width: 100px;
+    margin-top: -10px;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+}
+
+#temp_value {
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 1;
+    margin: 10px 0;
+}
+
+#temp_value sup {
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--accent-blue);
+}
+
+#temp_description {
+    font-weight: 400;
+    font-size: 1.1rem;
+    text-transform: capitalize;
+    color: var(--text-secondary);
+}
+
+/* Grid de Informações Adicionais */
+#other_infos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+#other_infos .info {
+    display: flex;
+    align-items: center;
+    padding: 14px;
+    border-radius: 16px;
+    background-color: rgba(15, 23, 42, 0.3);
+    border: 1px solid var(--border-color);
+    gap: 12px;
+}
+
+#other_infos .info i {
+    font-size: 22px;
+    display: flex;
+    justify-content: center;
+}
+
+#other_infos .info div {
+    display: flex;
+    flex-direction: column;
+}
+
+#other_infos .info h2 {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#other_infos .info span {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text-primary);
+}
+
+/* Cores dos Ícones com Opacidade para Brilho Sutil */
+#temp_max_icon { color: #f87171; }
+#temp_min_icon { color: #60a5fa; }
+#humidity_icon { color: #38bdf8; }
+#wind_icon { color: #cbd5e1; }
+
+/* Mensagem de Alerta */
+#alert {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: #f87171;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+#alert img {
+    width: 180px;
+    margin-top: 20px;
+    filter: grayscale(0.5) brightness(0.8);
+}
+
+/* Animação suave */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
